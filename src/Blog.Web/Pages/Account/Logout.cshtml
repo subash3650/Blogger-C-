@@ -1,0 +1,15 @@
+@page
+@using Blog.Domain.Entities
+@using Microsoft.AspNetCore.Identity
+@attribute [IgnoreAntiforgeryToken]
+@inject SignInManager<User> SignInManager
+@inject ILogger<Blog.Web.Pages.Account.LogoutModel> Logger
+@model Blog.Web.Pages.Account.LogoutModel
+@{
+    ViewData["Title"] = "Log out";
+}
+
+<header>
+    <h1>@ViewData["Title"]</h1>
+    <p>You have successfully logged out of the application.</p>
+</header>

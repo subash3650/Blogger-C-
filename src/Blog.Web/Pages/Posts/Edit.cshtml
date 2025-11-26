@@ -1,0 +1,67 @@
+@page "{id:guid}"
+@model Blog.Web.Pages.Posts.EditModel
+@{
+    ViewData["Title"] = "Edit Post";
+}
+
+<h1>Edit Post</h1>
+
+<div class="row">
+    <div class="col-md-8">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="Input.Title" class="form-label"></label>
+                <input asp-for="Input.Title" class="form-control" />
+                <span asp-validation-for="Input.Title" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.Excerpt" class="form-label"></label>
+                <textarea asp-for="Input.Excerpt" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Input.Excerpt" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.Content" class="form-label"></label>
+                <textarea asp-for="Input.Content" class="form-control" rows="10"></textarea>
+                <span asp-validation-for="Input.Content" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.FeaturedImageUrl" class="form-label"></label>
+                <input asp-for="Input.FeaturedImageUrl" class="form-control" />
+                <span asp-validation-for="Input.FeaturedImageUrl" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.CategoryId" class="form-label">Category</label>
+                <select asp-for="Input.CategoryId" class="form-select" asp-items="Model.Categories">
+                    <option value="">-- Select Category --</option>
+                </select>
+                <span asp-validation-for="Input.CategoryId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Tags" class="form-label">Tags (comma separated)</label>
+                <input asp-for="Tags" class="form-control" />
+            </div>
+            
+            <div class="d-flex justify-content-between">
+                <div>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <a asp-page="/Dashboard/Index" class="btn btn-secondary">Cancel</a>
+                </div>
+                <div>
+                    @if (Model.PostStatus == Blog.Domain.Enums.PostStatus.Draft)
+                    {
+                        <button type="submit" asp-page-handler="Publish" class="btn btn-success">Publish</button>
+                    }
+                    else
+                    {
+                        <button type="submit" asp-page-handler="Unpublish" class="btn btn-warning">Unpublish</button>
+                    }
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,52 @@
+@page
+@model Blog.Web.Pages.Posts.CreateModel
+@{
+    ViewData["Title"] = "Create Post";
+}
+
+<h1>Create Post</h1>
+
+<div class="row">
+    <div class="col-md-8">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="Input.Title" class="form-label"></label>
+                <input asp-for="Input.Title" class="form-control" />
+                <span asp-validation-for="Input.Title" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.Excerpt" class="form-label"></label>
+                <textarea asp-for="Input.Excerpt" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Input.Excerpt" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.Content" class="form-label"></label>
+                <textarea asp-for="Input.Content" class="form-control" rows="10"></textarea>
+                <span asp-validation-for="Input.Content" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.FeaturedImageUrl" class="form-label"></label>
+                <input asp-for="Input.FeaturedImageUrl" class="form-control" />
+                <span asp-validation-for="Input.FeaturedImageUrl" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.CategoryId" class="form-label">Category</label>
+                <select asp-for="Input.CategoryId" class="form-select" asp-items="Model.Categories">
+                    <option value="">-- Select Category --</option>
+                </select>
+                <span asp-validation-for="Input.CategoryId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Tags" class="form-label">Tags (comma separated)</label>
+                <input asp-for="Tags" class="form-control" />
+            </div>
+            <button type="submit" class="btn btn-primary">Create</button>
+            <a asp-page="/Dashboard/Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
